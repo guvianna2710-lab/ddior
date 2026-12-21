@@ -5,7 +5,7 @@ import { CalendarPlus, Lock, LogOut, MessageCircle, RefreshCw } from 'lucide-rea
 import { salon } from '@/config/salon';
 import { Logo } from '@/components/layout';
 import {
-  adminAgenda, adminVisits, adminSetStatus, adminAddBlock, adminDeleteBlock, adminUpcomingBlocks, adminSetHours, catalogQuery,
+  adminAgenda, adminSetStatus, adminAddBlock, adminDeleteBlock, adminUpcomingBlocks, adminSetHours, catalogQuery,
   type AdminAppointment, type AdminBlock, type Hours,
 } from '@/lib/api';
 import { addDays, formatTime, spDateTime, todaySP } from '@/lib/booking';
@@ -74,7 +74,7 @@ function Login({ onOk }: { onOk: (p: string) => void }) {
 
 function Dashboard({ pwd, logout }: { pwd: string; logout: () => void }) {
   const qc = useQueryClient();
-  const [tab, setTab] = useState<'agenda' | 'horarios' | 'pedidos' | 'visitas'>('agenda');
+  const [tab, setTab] = useState<'agenda' | 'horarios' | 'pedidos'>('agenda');
   const today = todaySP();
   const agenda = useQuery({ queryKey: ['admin', 'list', today], queryFn: () => adminAgenda(pwd, today, addDays(today, 30)), refetchInterval: 30_000 });
   const refresh = () => qc.invalidateQueries({ queryKey: ['admin'] });
@@ -96,12 +96,10 @@ function Dashboard({ pwd, logout }: { pwd: string; logout: () => void }) {
         <button className={tab === 'agenda' ? 'on' : ''} onClick={() => setTab('agenda')}>Agendamentos</button>
         <button className={tab === 'horarios' ? 'on' : ''} onClick={() => setTab('horarios')}>Horários e bloqueios</button>
         <button className={tab === 'pedidos' ? 'on' : ''} onClick={() => setTab('pedidos')}>{salon.requestsTab}{requests ? <i className="dot">{requests}</i> : null}</button>
-        <button className={tab === 'visitas' ? 'on' : ''} onClick={() => setTab('visitas')}>Visitas</button>
       </nav>
 
       {tab === 'agenda' && <Appointments pwd={pwd} list={agenda.data?.appointments ?? []} loading={agenda.isLoading} updatedAt={agenda.dataUpdatedAt} onChange={refresh} />}
       {tab === 'horarios' && <Schedule pwd={pwd} />}
-      {tab === 'visitas' && <VisitsPanel pwd={pwd} />}
       {tab === 'pedidos' && (
         <section className="admin-day">
           {!requests && <div className="empty">Nenhum pedido ainda.</div>}
@@ -297,81 +295,3 @@ function WeekHours({ pwd, hours, onSaved, onError }: { pwd: string; hours: Hours
   );
 }
 
-/* ================= Visitas: de onde vêm as pessoas ================= */
-const pathName: Record<string, string> = { '/': 'Início', '/servicos': 'Serviços', '/galeria': 'Galeria', '/equipe': 'Equipe', '/eventos': 'Noivas & Eventos', '/agendar': 'Agendar', '/consultar': 'Meu agendamento' };
-const place = (r: { city: string | null; region: string | null; country: string | null }) =>
-  [r.city ?? 'Cidade desconhecida', r.region, r.country && r.country !== 'BR' ? r.country : null].filter(Boolean).join(' · ');
-const ago = (iso: string) => {
-  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`;
-  const h = Math.round(m / 60); if (h < 24) return `há ${h} h`;
-  return new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' ' + new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
-};
-
-function Bars({ title, items, format = (s: string) => s }: { title: string; items: { label: string; n: number }[]; format?: (s: string) => string }) {
-  const max = Math.max(1, ...items.map((i) => i.n));
-  return (
-    <div className="vs-card">
-      <h3>{title}</h3>
-      {!items.length && <p className="muted">Sem dados ainda.</p>}
-      {items.map((i) => (
-        <div key={i.label} className="vs-bar">
-          <span className="vs-bar-label">{format(i.label)}</span>
-          <span className="vs-bar-track"><i style={{ width: `${(i.n / max) * 100}%` }} /></span>
-          <b>{i.n}</b>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function VisitsPanel({ pwd }: { pwd: string }) {
-  const [days, setDays] = useState(30);
-  const q = useQuery({ queryKey: ['admin', 'visits', days], queryFn: () => adminVisits(pwd, days), refetchInterval: 60_000 });
-  const d = q.data;
-  const maxDay = Math.max(1, ...(d?.days.map((x) => x.visits) ?? [1]));
-  return (
-    <section className="admin-day visits">
-      <div className="row wrap admin-filters">
-        {[7, 30, 90].map((n) => <button key={n} className={`chip ${days === n ? 'active' : ''}`} onClick={() => setDays(n)}>Últimos {n} dias</button>)}
-      </div>
-      {q.isLoading && <div className="empty">Carregando…</div>}
-      {q.error && <div className="alert">{q.error.message}</div>}
-      {d && (
-        <>
-          <div className="vs-totals">
-            <div><strong>{d.totals.visits}</strong><span>visitas</span></div>
-            <div><strong>{d.totals.visitors}</strong><span>pessoas diferentes</span></div>
-            <div><strong>{d.totals.pageviews}</strong><span>páginas vistas</span></div>
-          </div>
-          {d.days.length > 0 && (
-            <div className="vs-card">
-              <h3>Visitas por dia</h3>
-              <div className="vs-days">
-                {d.days.map((x) => <span key={x.day} title={`${ddmm(x.day)}: ${x.visits}`}><i style={{ height: `${Math.max(4, (x.visits / maxDay) * 100)}%` }} /></span>)}
-              </div>
-            </div>
-          )}
-          <div className="vs-grid">
-            <Bars title="De onde vêm (cidade)" items={d.cities} />
-            <Bars title="Como chegaram" items={d.sources} />
-            <Bars title="Aparelho" items={d.devices} />
-            <Bars title="Páginas mais vistas" items={d.pages} format={(p) => pathName[p] ?? p} />
-          </div>
-          <div className="vs-card">
-            <h3>Últimas visitas</h3>
-            {!d.recent.length && <p className="muted">Nenhuma visita registrada ainda. Elas aparecem aqui assim que alguém abrir o site.</p>}
-            {d.recent.map((r, i) => (
-              <div key={i} className="vs-row">
-                <span className="vs-when">{ago(r.at)}</span>
-                <span className="vs-where">{place(r)}</span>
-                <span className="vs-meta">{r.source ?? 'Direto'} · {r.device ?? '—'} · entrou por {pathName[r.path] ?? r.path}</span>
-              </div>
-            ))}
-          </div>
-          <p className="note">A cidade é aproximada, pela rede de internet da pessoa (pode mostrar a cidade da operadora). Nenhum IP ou dado pessoal é guardado. Dica: no link da bio do Instagram, use <b>ddior.pages.dev/?utm_source=Instagram</b> para cada visita vinda de lá ser contada certinho.</p>
-        </>
-      )}
-    </section>
-  );
-}

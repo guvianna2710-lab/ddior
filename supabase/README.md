@@ -18,9 +18,3 @@ update salao_salons set pw_hash = extensions.crypt('NOVA_SENHA', extensions.gen_
 
 Novo salão: inserir em `salao_salons`, `salao_business_hours`, `salao_services`, `salao_professionals`
 com outro `salon_id`, e trocar `id` em `src/config/salon.ts`.
-
-
-## Visitas do site
-- `salao_visits` — uma linha por página vista (visitante aleatório, página, origem, cidade/UF/país do Cloudflare, aparelho). Sem IP. Fechada para o público.
-- `salao_track` — chamada só pela Pages Function `functions/api/visit.js`; tem teto por visitante e por dia e apaga registros com mais de 400 dias.
-- `salao_admin_visits(p_salon, p_pwd, p_days)` — resumo para a aba Visitas do /admin (exige a senha).

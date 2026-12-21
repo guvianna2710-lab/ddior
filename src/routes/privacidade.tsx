@@ -49,20 +49,17 @@ function Privacy() {
               <div><h3>Agendamento online</h3><p><b>Dados:</b> nome, WhatsApp, e-mail (opcional), observações, serviços, profissional e horário.</p><p><b>Para quê:</b> marcar, confirmar, lembrar e, se preciso, remarcar o seu atendimento.</p><p><b>Base legal:</b> procedimentos para a prestação do serviço que você pediu (art. 7º, V, da LGPD).</p></div>
               <div><h3>Pedido de orçamento (noivas e eventos)</h3><p><b>Dados:</b> nome, WhatsApp, e-mail (opcional), data do evento, pacote e mensagem.</p><p><b>Para quê:</b> responder e montar o seu orçamento.</p><p><b>Base legal:</b> procedimentos preliminares a um contrato, a seu pedido (art. 7º, V).</p></div>
               <div><h3>Consultar ou cancelar um horário</h3><p><b>Dados:</b> WhatsApp e código do agendamento.</p><p><b>Para quê:</b> encontrar o seu horário. Nada novo é guardado.</p></div>
-              <div><h3>Estatísticas de visitas</h3><p><b>Dados:</b> página vista, de onde veio (Instagram, Google…), tipo de aparelho, cidade aproximada pela rede de internet e um código aleatório guardado no seu navegador. <b>Não guardamos IP, nome nem contato.</b></p><p><b>Para quê:</b> entender como as pessoas encontram o salão e melhorar o site.</p><p><b>Base legal:</b> legítimo interesse (art. 7º, IX), com dados mínimos e sem identificar você.</p></div>
             </div>
             <p>Não pedimos dados sensíveis (como saúde) e não usamos seus dados para propaganda de terceiros. O site não é voltado para menores de idade sem acompanhamento do responsável.</p>
           </Reveal>
 
           <Reveal as="article" id="navegador">
             <h2>Cookies e armazenamento no navegador</h2>
-            <p>Este site <b>não usa cookies</b>. Ele guarda três pequenas anotações no próprio navegador, que não identificam você:</p>
+            <p>Este site <b>não usa cookies</b>. Ele guarda uma pequena anotação no próprio navegador, que não identifica você:</p>
             <ul>
-              <li><b>hb-v</b>: código aleatório para contar pessoas diferentes nas estatísticas;</li>
-              <li><b>hb-s</b>: marca o início da visita, para saber de onde ela veio;</li>
-              <li><b>hb-intro</b>: lembra que você já viu a animação de abertura.</li>
+              <li><b>dd-intro</b>: lembra que você já viu a animação de abertura.</li>
             </ul>
-            <p>Você pode apagá-las a qualquer momento limpando os dados de navegação. O mapa do Google, quando carregado, segue a política de privacidade do próprio Google.</p>
+            <p>Você pode apagá-la a qualquer momento limpando os dados de navegação. O mapa do Google, quando carregado, segue a política de privacidade do próprio Google.</p>
           </Reveal>
 
           <Reveal as="article" id="compartilhamento">
@@ -70,7 +67,7 @@ function Privacy() {
             <p>Seus dados não são vendidos. Eles passam apenas pelos serviços necessários para o site funcionar (os "operadores"):</p>
             <ul>
               <li><b>Supabase</b>: banco de dados onde ficam os agendamentos e pedidos;</li>
-              <li><b>Cloudflare</b>: hospedagem do site e identificação da cidade aproximada nas estatísticas;</li>
+              <li><b>Cloudflare</b>: hospedagem do site;</li>
               <li><b>Google</b>: o mapa da página inicial;</li>
               <li><b>WhatsApp (Meta)</b>: só quando você escolhe conversar com o salão por lá.</li>
             </ul>
@@ -81,7 +78,6 @@ function Privacy() {
             <h2>Por quanto tempo guardamos</h2>
             <ul>
               <li><b>Agendamentos e pedidos de orçamento:</b> {L.retencao} depois do atendimento ou do pedido. Depois disso, são apagados automaticamente.</li>
-              <li><b>Estatísticas de visitas:</b> 400 dias, também com exclusão automática.</li>
             </ul>
             <p>Se você pedir a exclusão antes, apagamos assim que confirmarmos que o pedido é seu, salvo o que a lei obrigar a manter.</p>
           </Reveal>

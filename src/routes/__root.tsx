@@ -2,7 +2,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Outlet, Link, createRootRouteWithContext, HeadContent } from '@tanstack/react-router';
 import { Header, Footer } from '@/components/layout';
 import { Cursor, Curtain } from '@/components/chrome';
-import { VisitBeacon } from '@/components/visits';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: Root,
@@ -29,7 +28,6 @@ function Root() {
     <QueryClientProvider client={queryClient}>
       <HeadContent />
       <Curtain />
-      <VisitBeacon />
       <Header />
       <Outlet />
       <Footer />

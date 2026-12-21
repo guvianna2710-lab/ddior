@@ -574,26 +574,3 @@ input[type='date'], input[type='time'] { color-scheme: dark; }
 .logo-lg .logo-hair { font-size: 30px; }
 .logo-lg .logo-bellart { font-size: 76px; }
 
-/* ---------- admin: visitas ---------- */
-.visits { display: grid; gap: 16px; }
-.vs-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.vs-totals > div { padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); display: grid; gap: 4px; }
-.vs-totals strong { font: 500 34px/1 var(--serif); color: var(--gold-l); }
-.vs-totals span { font-size: 12px; color: var(--muted); }
-.vs-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); display: grid; gap: 10px; }
-.vs-card h3 { font: 600 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.vs-grid { display: grid; gap: 16px; }
-@media (min-width: 760px) { .vs-grid { grid-template-columns: 1fr 1fr; } }
-.vs-bar { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
-.vs-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vs-bar-track { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
-.vs-bar-track i { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
-.vs-bar b { font-weight: 600; min-width: 24px; text-align: right; }
-.vs-days { display: flex; align-items: flex-end; gap: 3px; height: 90px; }
-.vs-days span { flex: 1; height: 100%; display: flex; align-items: flex-end; }
-.vs-days i { display: block; width: 100%; background: var(--gold); border-radius: 2px 2px 0 0; opacity: .85; }
-.vs-row { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
-.vs-when { font-size: 12px; color: var(--muted); }
-.vs-where { font-weight: 600; }
-.vs-meta { color: var(--muted); font-size: 13px; }
-@media (min-width: 760px) { .vs-row { grid-template-columns: 110px 1.2fr 2fr; align-items: center; } }

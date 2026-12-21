@@ -94,18 +94,3 @@ export async function adminSetHours(pwd: string, weekday: number, closed: boolea
   const { error } = await db.rpc('salao_admin_set_hours', { p_salon: S, p_pwd: pwd, p_weekday: weekday, p_closed: closed, p_opens: opens, p_closes: closes });
   if (error) throw adminError(error);
 }
-
-// ---------- Visitas do site ----------
-export type Stat = { label: string; n: number };
-export type Visits = {
-  totals: { visits: number; visitors: number; pageviews: number };
-  days: { day: string; visits: number }[];
-  cities: Stat[]; sources: Stat[]; devices: Stat[]; pages: Stat[];
-  recent: { at: string; city: string | null; region: string | null; country: string | null; source: string | null; path: string; device: string | null }[];
-};
-export async function adminVisits(pwd: string, days: number) {
-  const { data, error } = await db.rpc('salao_admin_visits', { p_salon: S, p_pwd: pwd, p_days: days });
-  if (error) throw adminError(error);
-  if (data && 'error' in data) throw authError(data.error);
-  return data as Visits;
-}
