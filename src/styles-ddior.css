@@ -1,0 +1,107 @@
+/* =====================================================================
+   D’Dior · identidade da marca
+   Mesma estrutura do modelo; aqui só entram as cores e as fontes da D’Dior:
+   preto e porcelana, vermelho da assinatura "O SEU SALÃO DE BELEZA"
+   e o azul-pó do monograma D'D. Títulos em Bodoni (como o monograma),
+   texto em Jost e a assinatura em versalete.
+   ===================================================================== */
+:root {
+  --dd-red: #c21b25;
+  --dd-red-l: #e3474f;
+  --dd-red-d: #95111a;
+  --dd-blue: #c3d1de;
+  --dd-blue-d: #8ea4b9;
+  --dd-ink: #0e0d0e;
+  --dd-porcelain: #f7f4f0;
+
+  --display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --serif: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
+  --sans: 'Jost', system-ui, -apple-system, sans-serif;
+  --mono: 'Jost', system-ui, sans-serif;
+  --cond: 'Jost', system-ui, sans-serif;
+  --script: 'Bodoni Moda Variable', Didot, Georgia, serif;
+  --caps: 'Cormorant SC', 'Bodoni Moda Variable', Georgia, serif;
+
+  --bg: var(--dd-ink); --bg2: #161415; --bg3: #1f1c1d;
+  --text: #f5f2ee; --muted: #aaa4a1;
+  --gold: var(--dd-red-l); --gold-l: var(--dd-blue); --gold-d: var(--dd-blue-d);
+  --line: rgba(195, 209, 222, .14); --line-2: rgba(195, 209, 222, .3);
+  --panel: rgba(245, 242, 238, .03); --panel-2: rgba(245, 242, 238, .055);
+  --gold-grad: linear-gradient(100deg, #8ea4b9 0%, #e8eef4 30%, #c3d1de 55%, #ffffff 75%, #9fb3c6 100%);
+  --nude-btn: linear-gradient(180deg, #cf232d 0%, #a8141d 100%);
+}
+body { font-family: var(--sans); font-weight: 400; }
+body::before { background: radial-gradient(1200px 600px at 80% -10%, rgba(195, 209, 222, .07), transparent 60%), radial-gradient(900px 500px at -10% 40%, rgba(194, 27, 37, .06), transparent 60%); }
+::selection { background: var(--dd-red); color: #fff; }
+:focus-visible { outline-color: var(--dd-red-l); }
+
+/* seções claras: porcelana, tinta preta e o vermelho da marca */
+[data-tone='dawn'], [data-tone='day'] {
+  --bg: var(--dd-porcelain); --bg2: #efeae5; --bg3: #e5ded7;
+  --text: #141213; --muted: #5e5856;
+  --gold: var(--dd-red); --gold-l: var(--dd-red-d); --gold-d: #6f8aa3;
+  --line: rgba(20, 18, 19, .14); --line-2: rgba(20, 18, 19, .3);
+  --panel: rgba(20, 18, 19, .035); --panel-2: rgba(20, 18, 19, .06);
+  --gold-grad: linear-gradient(100deg, #95111a, #c21b25 50%, #95111a);
+}
+
+/* ---------- títulos: Bodoni ---------- */
+h1, h2, h3, .lx-h2, .lx-title, .pg-title, .pg-h2, .closing-title, .menu-head, .proof-num { font-family: var(--display); font-weight: 400; font-optical-sizing: auto; }
+.lx-title { letter-spacing: -.02em; line-height: .98; }
+.lx-h2, .pg-title, .closing-title { letter-spacing: -.015em; }
+.lx-title em, .lx-h2 em, .pg-title em, .pg-h2 em, .cta-banner h2 em, .closing-title em { font-weight: 400; }
+[data-tone='dawn'] .lx-h2 em, [data-tone='day'] .lx-h2 em, [data-tone='dawn'] .pg-h2 em { background: none; color: var(--dd-red); -webkit-text-fill-color: var(--dd-red); }
+.eyebrow-x { font: 500 11px/1 var(--sans); letter-spacing: .3em; }
+.mono-label { font-family: var(--sans); font-weight: 500; letter-spacing: .14em; }
+.desktop-nav a { font: 500 12px/1 var(--sans); letter-spacing: .18em; }
+.btn { font-family: var(--sans); font-weight: 500; letter-spacing: .18em; }
+
+/* ---------- botões: vermelho D’Dior ---------- */
+.btn-gold, [data-tone='dawn'] .btn-gold, [data-tone='day'] .btn-gold, html[data-light='1'] .btn-gold { background: var(--nude-btn); color: #fff; box-shadow: 0 18px 40px -22px rgba(194, 27, 37, .75); }
+.btn-gold:hover { box-shadow: 0 22px 44px -18px rgba(194, 27, 37, .85); }
+.btn-dark { background: var(--dd-ink); color: var(--dd-porcelain); }
+.btn-outline-x:hover { border-color: var(--dd-red); background: var(--dd-red); color: #fff; }
+.closing-btn { background: var(--nude-btn); color: #fff; font-family: var(--caps); font-weight: 600; letter-spacing: .12em; }
+.rule { background: var(--dd-red-l); }
+[data-tone='dawn'] .rule, [data-tone='day'] .rule { background: var(--dd-red); }
+.svc-card-pattern { background: radial-gradient(circle at 50% 40%, rgba(195, 209, 222, .2), transparent 60%), repeating-linear-gradient(115deg, transparent 0 10px, rgba(195, 209, 222, .07) 10px 11px), var(--bg3); }
+.strands.no-gl { background: radial-gradient(60% 70% at 78% 60%, rgba(194, 27, 37, .2), transparent 70%), repeating-linear-gradient(105deg, transparent 0 9px, rgba(195, 209, 222, .06) 9px 10px); }
+.stars, .lx-rating .stars, .pg-trust .stars { color: var(--dd-red-l); }
+[data-tone='dawn'] .stars { color: var(--dd-red); }
+
+/* ---------- logo D’Dior: monograma D'D azul-pó, nome em preto/branco e assinatura vermelha ---------- */
+.logo { position: relative; display: inline-grid; justify-items: center; line-height: 1; isolation: isolate; }
+.logo-mono { font: 400 50px/.8 var(--display); letter-spacing: -.06em; color: var(--dd-blue); opacity: .62; z-index: -1; user-select: none; }
+.logo-name { font: 500 24px/1 var(--display); letter-spacing: .005em; color: var(--text); margin-top: -.92em; white-space: nowrap; }
+.logo .logo-top { font: 600 7.5px/1 var(--caps); letter-spacing: .3em; padding-left: .3em; color: var(--dd-red-l); margin-top: 7px; white-space: nowrap; }
+.logo-sm .logo-mono { font-size: 40px; }
+.logo-sm .logo-name { font-size: 19px; }
+.logo-sm .logo-top { font-size: 6.5px; margin-top: 5px; }
+.logo-lg .logo-mono { font-size: 120px; }
+.logo-lg .logo-name { font-size: 56px; }
+.logo-lg .logo-top { font-size: 14px; }
+
+/* ---------- selo giratório ---------- */
+.seal text { font: 500 11px var(--sans); letter-spacing: 3.6px; fill: var(--dd-blue); }
+.seal span { font: 400 clamp(30px, 2.8vw, 42px)/1 var(--display); letter-spacing: -.05em; color: var(--dd-blue); }
+
+/* ---------- rodapé: monograma gigante ---------- */
+.footer-mark { display: grid; place-items: center; font: 400 clamp(110px, 22vw, 380px)/1 var(--display); letter-spacing: -.06em; margin: 40px 0 10px; background: none; color: transparent; animation: none; }
+.fm-mono { grid-area: 1 / 1; color: var(--dd-blue); opacity: .16; -webkit-text-fill-color: var(--dd-blue); }
+.fm-name { grid-area: 1 / 1; font-size: .36em; letter-spacing: 0; color: var(--text); -webkit-text-fill-color: var(--text); transform: translateY(.42em); }
+
+/* ---------- cortina de abertura ---------- */
+.curtain { background: var(--dd-ink); }
+.curtain-sign text { font: 400 150px var(--display); stroke: var(--dd-blue); }
+@keyframes signfill { to { fill: #f5f2ee; stroke-width: 0; } }
+.curtain-line { background: var(--dd-red); }
+
+/* ---------- detalhes ---------- */
+.proof-num small { color: var(--dd-red); -webkit-text-fill-color: var(--dd-red); }
+.svc-card.active { border-color: var(--dd-red-l); }
+.svc-card-icon { border-color: var(--dd-red-l); color: var(--dd-red-l); }
+input:focus, textarea:focus, select:focus { border-color: var(--dd-red-l); box-shadow: 0 0 0 4px rgba(194, 27, 37, .14); }
+.slot.on, .stepper .current > button > span { background: var(--nude-btn); color: #fff; box-shadow: 0 8px 20px -8px rgba(194, 27, 37, .7); }
+.choice.on { border-color: var(--dd-red-l); background: linear-gradient(90deg, rgba(194, 27, 37, .14), rgba(194, 27, 37, .03)); }
+.rdp-root { --rdp-accent-color: var(--dd-red-l); --rdp-accent-background-color: rgba(194, 27, 37, .18); }
+.lx-hero-photo img { filter: saturate(.92) contrast(1.05) brightness(.9); }
