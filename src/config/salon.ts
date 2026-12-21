@@ -107,7 +107,7 @@ export const galleryCategories = Array.from(new Set(salon.gallery.map((g) => g.c
 export const priceLabel = (value: number) =>
   value > 0 ? value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Sob consulta';
 
-export const whatsappUrl = (text = `Olá! Vim pelo site do ${salon.name} e gostaria de mais informações.`) =>
+export const whatsappUrl = (text = `Olá! Vim pelo site da ${salon.name} e gostaria de mais informações.`) =>
   `https://wa.me/${salon.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.mapsQuery)}`;

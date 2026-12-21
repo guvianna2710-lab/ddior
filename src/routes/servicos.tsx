@@ -27,7 +27,7 @@ function Services() {
   return (
     <main>
       <PageIntro eyebrow="Nossos serviços" photo="/fotos/mechas-cachos.jpg" photoAlt="Mechas loiras com cachos definidos" title={['Beleza.', 'Cuidado.', <em key="e">Técnica.</em>]}>
-        Cabelo, olhar, unhas e estética no mesmo endereço. Valores a partir de; alguns serviços dependem do comprimento e do volume do cabelo.
+        Cabelo, olhar, unhas e estética no mesmo endereço. Valores sob consulta: alguns serviços dependem do comprimento e do volume do cabelo.
       </PageIntro>
       <StatsBar />
       <section className="wide svc-cards-wrap" data-tone="night">
